@@ -3,9 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday ✨</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <title>Happy Birthday, LEAA ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-dark: #0b0910;
+      --card-bg: rgba(23, 19, 34, 0.78);
+      --border-soft: rgba(247, 198, 184, 0.18);
+      --rose-gold: #f6b8a8;
+      --champagne: #ffe4c4;
+      --lavender: #b99aff;
+      --text-main: #f7f4fa;
+      --text-muted: #b8b0c8;
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -15,9 +28,12 @@
 
     body {
       min-height: 100dvh;
-      background: radial-gradient(circle at top, #1f2438 0%, #0d0f18 70%);
-      color: #f4f6fb;
-      font-family: 'Poppins', sans-serif;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(246, 184, 168, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(185, 154, 255, 0.16), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -26,243 +42,325 @@
       position: relative;
     }
 
-    .glow {
+    .ambient-orb {
       position: fixed;
-      width: 280px;
-      height: 280px;
       border-radius: 50%;
-      filter: blur(95px);
-      opacity: 0.35;
+      filter: blur(75px);
       pointer-events: none;
       z-index: 0;
+      animation: floatOrb 9s ease-in-out infinite alternate;
     }
 
-    .glow-1 {
-      background: #ff7eb3;
+    .orb-1 {
+      width: 240px;
+      height: 240px;
+      background: rgba(246, 184, 168, 0.2);
       top: -60px;
-      left: -60px;
+      left: -50px;
     }
 
-    .glow-2 {
-      background: #7afcff;
-      bottom: -60px;
-      right: -60px;
+    .orb-2 {
+      width: 270px;
+      height: 270px;
+      background: rgba(143, 108, 255, 0.18);
+      bottom: -70px;
+      right: -50px;
+      animation-delay: -4s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(18px, 22px) scale(1.08); }
+    }
+
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      font-size: 14px;
+      opacity: 0;
+      animation: riseSparkle var(--dur, 2.6s) ease-out forwards;
+    }
+
+    @keyframes riseSparkle {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-88vh) translateX(var(--drift, 24px)) scale(1.15) rotate(160deg);
+        opacity: 0;
+      }
     }
 
     .card {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
       max-width: 410px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
-      border-radius: 24px;
-      padding: 26px 22px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-soft);
+      border-radius: 28px;
+      padding: 28px 22px 26px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .badge {
-      display: inline-block;
-      font-size: 12px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: rgba(255, 126, 179, 0.16);
-      color: #ff9ec7;
-      border: 1px solid rgba(255, 126, 179, 0.35);
-      margin-bottom: 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(246, 184, 168, 0.1);
+      border: 1px solid rgba(246, 184, 168, 0.25);
+      margin-bottom: 18px;
     }
 
-    .photo-frame {
-      width: 190px;
-      height: 190px;
+    .photo-ring {
+      width: 168px;
+      height: 168px;
       margin: 0 auto 20px;
-      border-radius: 22px;
-      padding: 5px;
-      background: linear-gradient(135deg, #ff7eb3, #ffd166, #7afcff);
-      box-shadow: 0 12px 30px rgba(255, 126, 179, 0.25);
+      padding: 3.5px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, var(--rose-gold), var(--champagne), var(--lavender));
+      box-shadow: 0 12px 32px rgba(246, 184, 168, 0.22);
       position: relative;
-      overflow: hidden;
     }
 
-    .photo-frame img {
+    .photo-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 25px;
+      overflow: hidden;
+      background: #14101d;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 18px;
+      /* Ubah angka kedua (25%) untuk menggeser fokus vertikal: 15% = lebih ke atas, 50% = tengah */
+      object-position: 50% 25%;
       display: block;
-      background: #171a26;
     }
 
     .photo-placeholder {
       display: none;
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      background: #171a26;
-      color: #b7bfd6;
-      font-size: 13px;
-      padding: 16px;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
       line-height: 1.5;
     }
 
+    .title-sub {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
     h1 {
-      font-size: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
       font-weight: 700;
-      line-height: 1.25;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, #ffd6e7, #c9fbff);
+      line-height: 1.12;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    h1 span {
+      background: linear-gradient(90deg, var(--rose-gold), var(--champagne));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
-      font-size: 14px;
-      color: #c5cde0;
+      font-size: 13.5px;
       line-height: 1.65;
+      color: var(--text-muted);
       margin-bottom: 20px;
     }
 
     .btn {
       width: 100%;
       border: none;
-      outline: none;
-      cursor: pointer;
-      padding: 13px 18px;
-      border-radius: 14px;
-      font-family: 'Poppins', sans-serif;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       font-weight: 600;
-      color: #0e111a;
-      background: linear-gradient(135deg, #ff85b8, #ffd166);
-      box-shadow: 0 8px 24px rgba(255, 133, 184, 0.35);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      color: #191322;
+      background: linear-gradient(135deg, var(--rose-gold) 0%, var(--champagne) 100%);
+      box-shadow: 0 10px 24px rgba(246, 184, 168, 0.25);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: scale(0.98);
+    }
+
+    .secret-wrap {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s ease, opacity 0.45s ease, margin-top 0.45s ease;
+      margin-top: 0;
+    }
+
+    .secret-wrap.open {
+      max-height: 320px;
+      opacity: 1;
+      margin-top: 16px;
     }
 
     .secret-box {
-      margin-top: 16px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed rgba(246, 184, 168, 0.35);
+      border-radius: 18px;
       padding: 16px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px dashed rgba(255, 255, 255, 0.22);
-      display: none;
-      animation: fadeUp 0.4s ease forwards;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #ede7f6;
+      text-align: left;
     }
 
-    .secret-box.show {
+    .secret-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--champagne);
+      margin-bottom: 8px;
       display: block;
     }
 
-    .secret-box p {
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #eef2ff;
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .confetti {
-      position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 14px;
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 10;
-      animation: fall linear forwards;
-    }
-
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(540deg);
-        opacity: 0;
-      }
+    .footer-note {
+      margin-top: 18px;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      color: rgba(184, 176, 200, 0.65);
     }
   </style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="sparkle-layer" id="sparkleLayer"></div>
 
   <main class="card">
-    <span class="badge">Special Day ✨</span>
+    <div class="badge">✦ A Wish For Today ✦</div>
 
-    <div class="photo-frame">
-      <!-- GANTI LINK DI BAWAH INI DENGAN LINK FOTO KAMU -->
-      <img
-        id="fotoUcapan"
-        src="https://i.postimg.cc/c4QsnygT/1778938995793.jpg"
-        alt="Foto Ulang Tahun"
-        onerror="handleImageError()"
-      />
-      <div id="fotoPlaceholder" class="photo-placeholder">
-        Taruh link foto pada atribut <strong>src</strong> di tag &lt;img&gt;
+    <div class="photo-ring">
+      <div class="photo-box">
+        <!-- GANTI ISI src="" DI BAWAH INI DENGAN TAUTAN LANGSUNG FOTO -->
+        <img
+          id="fotoUcapan"
+          src="https://i.postimg.cc/c4QsnygT/1778938995793.jpg"
+          alt="Foto Ulang Tahun LEAA"
+          onerror="handleImageError()"
+        />
+        <div id="fotoPlaceholder" class="photo-placeholder">
+          Isi atribut <strong>src</strong> pada tag <code>&lt;img&gt;</code> dengan tautan langsung foto.
+        </div>
       </div>
     </div>
 
-    <h1>Happy Birthday, LEAA!</h1>
+    <div class="title-sub">Happy Birthday</div>
+    <h1>For You, <span>LEAA</span></h1>
+
     <p class="subtitle">
-      Semoga hari-harimu selalu dipenuhi hal baik, tawa yang tulus, dan segala rencana yang dimudahkan.
+      Semoga hari-harimu selalu dipenuhi ketenangan, tawa yang hangat, dan langkah yang dimudahkan di setiap hal yang kamu tuju.
     </p>
 
-    <button class="btn" id="bukaPesanBtn" onclick="bukaKejutan()">
-      Buka Pesan Kejutan 🎁
+    <button class="btn" id="bukaPesanBtn" onclick="togglePesan()">
+      Buka Pesan Khusus ✨
     </button>
 
-    <div class="secret-box" id="kotakPesan">
-      <p>
-        Selamat bertambah usia! Semoga tahun ini membawa banyak cerita seru, kesehatan yang terjaga, dan semua harapan yang kamu simpan pelan-pelan terwujud. ✨
-      </p>
+    <div class="secret-wrap" id="secretWrap">
+      <div class="secret-box">
+        <span class="secret-quote">"May every quiet moment and every bold step ahead bring you closer to what you love."</span>
+        Selamat bertambah usia, LEAA. Semoga tahun ini menghadirkan banyak cerita yang layak dikenang, kesehatan yang terjaga, dan hal-hal baik yang datang tepat pada waktunya.
+      </div>
     </div>
+
+    <div class="footer-note">CRAFTED WITH WARMTH • FOR LEAA</div>
   </main>
 
   <script>
     function handleImageError() {
-      document.getElementById('fotoUcapan').style.display = 'none';
-      document.getElementById('fotoPlaceholder').style.display = 'flex';
+      const img = document.getElementById('fotoUcapan');
+      const placeholder = document.getElementById('fotoPlaceholder');
+      if (img) img.style.display = 'none';
+      if (placeholder) placeholder.style.display = 'block';
     }
 
-    function bukaKejutan() {
-      const box = document.getElementById('kotakPesan');
+    function spawnParticles(count = 16) {
+      const layer = document.getElementById('sparkleLayer');
+      const symbols = ['✦', '✧', '✨', '♡', '❀'];
+
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'particle';
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.color = i % 2 === 0 ? '#f6b8a8' : '#ffe4c4';
+        el.style.setProperty('--drift', (Math.random() * 70 - 35) + 'px');
+        el.style.setProperty('--dur', (2.1 + Math.random() * 1.4) + 's');
+        el.style.animationDelay = (Math.random() * 0.45) + 's';
+        layer.appendChild(el);
+
+        setTimeout(() => el.remove(), 3800);
+      }
+    }
+
+    function togglePesan() {
+      const wrap = document.getElementById('secretWrap');
       const btn = document.getElementById('bukaPesanBtn');
-      box.classList.add('show');
-      btn.textContent = 'Pesan Sudah Terbuka ✨';
-      munculkanKonfeti();
-    }
+      const isOpen = wrap.classList.toggle('open');
 
-    function munculkanKonfeti() {
-      const warna = ['#ff7eb3', '#ffd166', '#7afcff', '#b8f2e6', '#ffffff'];
-      for (let i = 0; i < 36; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti';
-        piece.style.left = Math.random() * 100 + 'vw';
-        piece.style.backgroundColor = warna[Math.floor(Math.random() * warna.length)];
-        piece.style.animationDuration = (Math.random() * 1.6 + 1.8) + 's';
-        piece.style.animationDelay = (Math.random() * 0.4) + 's';
-        document.body.appendChild(piece);
-
-        setTimeout(() => {
-          piece.remove();
-        }, 3800);
+      if (isOpen) {
+        btn.textContent = 'Tutup Pesan Khusus';
+        spawnParticles(18);
+      } else {
+        btn.textContent = 'Buka Pesan Khusus ✨';
       }
     }
   </script>
